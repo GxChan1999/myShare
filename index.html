@@ -159,54 +159,103 @@
   /* ═══════════════ PRESENTER PAGE ═══════════════ */
   .presenter-page {
     display: flex; align-items: center; justify-content: center;
-    padding: 80px;
+    padding: 60px 80px;
+    background: linear-gradient(175deg, #F9FAFB 0%, #F2F4F7 40%, #EEF1F6 100%);
+    position: relative; overflow: hidden;
+  }
+  .presenter-page::before {
+    content: ''; position: absolute;
+    top: -180px; right: -100px;
+    width: 500px; height: 500px;
+    border-radius: 50%;
+    border: 1px solid rgba(22,93,255,0.06);
+    pointer-events: none;
+  }
+  .presenter-page::after {
+    content: ''; position: absolute;
+    bottom: -60px; left: -60px;
+    width: 200px; height: 200px;
+    border-radius: 50%;
+    background: rgba(22,93,255,0.03);
+    pointer-events: none;
   }
   .presenter-card {
-    display: flex; align-items: center; gap: 56px;
-    background: var(--white); border-radius: var(--radius-xl);
-    padding: 56px 72px;
-    box-shadow: var(--shadow-lg); border: 1px solid var(--gray-200);
-    max-width: 780px; width: 100%;
+    display: flex; align-items: stretch; gap: 0;
+    background: var(--white); border-radius: 16px;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.06), 0 1px 4px rgba(0,0,0,0.04);
+    max-width: 880px; width: 100%; overflow: hidden;
+    position: relative; z-index: 1;
   }
-  .presenter-avatar {
-    width: 140px; height: 140px; border-radius: 50%;
-    background: linear-gradient(135deg, var(--blue) 0%, #3B7AFF 100%);
+  /* ── 左侧照片区域 ── */
+  .presenter-photo-wrap {
+    flex-shrink: 0; width: 300px;
+    background: linear-gradient(160deg, #0A2E7C 0%, #165DFF 60%, #3B7AFF 100%);
     display: flex; align-items: center; justify-content: center;
-    font-size: 52px; color: #fff; font-weight: 700;
-    flex-shrink: 0;
-    box-shadow: 0 8px 28px rgba(22,93,255,0.3);
-    user-select: none;
+    padding: 48px 40px; position: relative; overflow: hidden;
   }
-  .presenter-info { flex: 1; }
-  .presenter-info .pi-label {
-    font-size: 13px; font-weight: 600; color: var(--gray-400);
-    text-transform: uppercase; letter-spacing: 2px;
-    margin-bottom: 8px;
+  .presenter-photo-wrap::before {
+    content: ''; position: absolute;
+    top: -40px; right: -40px;
+    width: 160px; height: 160px;
+    border-radius: 50%;
+    border: 2px solid rgba(255,255,255,0.1);
+    pointer-events: none;
+  }
+  .presenter-photo-wrap::after {
+    content: ''; position: absolute;
+    bottom: -30px; left: -30px;
+    width: 100px; height: 100px;
+    border-radius: 50%;
+    border: 2px solid rgba(255,255,255,0.08);
+    pointer-events: none;
+  }
+  .presenter-photo {
+    width: 180px; height: 180px; border-radius: 50%;
+    object-fit: cover; border: 3px solid rgba(255,255,255,0.25);
+    box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+    position: relative; z-index: 1;
+    background: rgba(255,255,255,0.1);
+  }
+  /* ── 右侧信息区域 ── */
+  .presenter-info {
+    flex: 1; padding: 48px 48px 48px 44px;
+    display: flex; flex-direction: column; justify-content: center;
+  }
+  .presenter-info .pi-org {
+    font-size: 12px; font-weight: 600; color: var(--gray-400);
+    text-transform: uppercase; letter-spacing: 3px;
+    margin-bottom: 12px;
   }
   .presenter-info .pi-name {
-    font-size: 32px; font-weight: 800; color: var(--gray-900);
-    letter-spacing: -0.5px; margin-bottom: 6px;
+    font-size: 36px; font-weight: 800; color: var(--gray-900);
+    letter-spacing: 1px; margin-bottom: 4px; line-height: 1.2;
   }
-  .presenter-info .pi-group {
-    font-size: 16px; font-weight: 600; color: var(--blue);
-    margin-bottom: 16px;
+  .presenter-info .pi-name-en {
+    font-size: 14px; font-weight: 500; color: var(--gray-400);
+    margin-bottom: 16px; letter-spacing: 0.5px;
   }
-  .presenter-info .pi-tags { display: flex; gap: 8px; flex-wrap: wrap; }
-  .presenter-divider {
-    width: 1px; height: 100px; background: var(--gray-200); flex-shrink: 0;
+  .presenter-info .pi-divider-line {
+    width: 40px; height: 3px; border-radius: 2px;
+    background: var(--blue); margin-bottom: 18px;
   }
-  .presenter-meta {
-    flex-shrink: 0; text-align: center;
-    display: flex; flex-direction: column; align-items: center; gap: 14px;
+  .presenter-info .pi-dept {
+    font-size: 15px; font-weight: 600; color: var(--gray-700);
+    margin-bottom: 8px; display: flex; align-items: center; gap: 8px;
   }
-  .presenter-meta .pm-icon {
-    width: 56px; height: 56px; border-radius: var(--radius-lg);
-    background: var(--blue-50); color: var(--blue);
-    display: flex; align-items: center; justify-content: center;
-    font-size: 28px;
+  .presenter-info .pi-dept .pi-dept-icon {
+    width: 6px; height: 6px; border-radius: 50%; background: var(--blue);
+    flex-shrink: 0;
   }
-  .presenter-meta .pm-text {
-    font-size: 13px; color: var(--gray-500); line-height: 1.6;
+  .presenter-info .pi-desc {
+    font-size: 14px; color: var(--gray-500); line-height: 1.8;
+    margin-bottom: 20px;
+  }
+  .presenter-info .pi-tags {
+    display: flex; gap: 10px; flex-wrap: wrap;
+  }
+  .presenter-info .pi-tags .tag {
+    padding: 5px 14px; border-radius: 20px;
+    font-size: 12px; font-weight: 500;
   }
 
   /* ═══════════════ TYPOGRAPHY ═══════════════ */
@@ -576,25 +625,29 @@
   <!-- ──────── PAGE 2 · PRESENTER ──────── -->
   <section class="slide presenter-page" data-page="2">
     <div class="presenter-card">
-      <!-- 头像 -->
-      <div class="presenter-avatar">余</div>
-      <!-- 信息 -->
-      <div class="presenter-info">
-        <div class="pi-label">主讲人</div>
-        <div class="pi-name">余诚</div>
-        <div class="pi-group">徐汇滨江 D 组</div>
-        <div class="pi-tags">
-          <span class="tag tag-blue">小红书运营</span>
-          <span class="tag tag-green">房产自媒体实战</span>
-          <span class="tag tag-amber">内部培训讲师</span>
-        </div>
+      <!-- 左侧照片区域 -->
+      <div class="presenter-photo-wrap">
+        <img class="presenter-photo" src="avatar.jpg" alt="余诚">
       </div>
-      <!-- 分隔线 -->
-      <div class="presenter-divider"></div>
-      <!-- 右侧 meta -->
-      <div class="presenter-meta">
-        <div class="pm-icon">📕</div>
-        <div class="pm-text">小红书平台<br>专项培训</div>
+      <!-- 右侧信息区域 -->
+      <div class="presenter-info">
+        <div class="pi-org">主讲人 · 内部培训讲师</div>
+        <div class="pi-name">余诚</div>
+        <div class="pi-name-en">Yu Cheng</div>
+        <div class="pi-divider-line"></div>
+        <div class="pi-dept">
+          <span class="pi-dept-icon"></span>
+          徐汇滨江 D 组
+        </div>
+        <div class="pi-desc">
+          专注房产自媒体运营实战，深耕小红书平台获客策略，<br>
+          持续为团队输出合规高效的线上获客方法论。
+        </div>
+        <div class="pi-tags">
+          <span class="tag tag-blue">小红书运营实战</span>
+          <span class="tag tag-green">房产自媒体获客</span>
+          <span class="tag tag-amber">合规运营培训</span>
+        </div>
       </div>
     </div>
   </section>
