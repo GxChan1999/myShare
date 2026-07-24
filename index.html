@@ -156,6 +156,59 @@
     content: ''; width: 24px; height: 1px; background: rgba(255,255,255,0.2);
   }
 
+  /* ═══════════════ PRESENTER PAGE ═══════════════ */
+  .presenter-page {
+    display: flex; align-items: center; justify-content: center;
+    padding: 80px;
+  }
+  .presenter-card {
+    display: flex; align-items: center; gap: 56px;
+    background: var(--white); border-radius: var(--radius-xl);
+    padding: 56px 72px;
+    box-shadow: var(--shadow-lg); border: 1px solid var(--gray-200);
+    max-width: 780px; width: 100%;
+  }
+  .presenter-avatar {
+    width: 140px; height: 140px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--blue) 0%, #3B7AFF 100%);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 52px; color: #fff; font-weight: 700;
+    flex-shrink: 0;
+    box-shadow: 0 8px 28px rgba(22,93,255,0.3);
+    user-select: none;
+  }
+  .presenter-info { flex: 1; }
+  .presenter-info .pi-label {
+    font-size: 13px; font-weight: 600; color: var(--gray-400);
+    text-transform: uppercase; letter-spacing: 2px;
+    margin-bottom: 8px;
+  }
+  .presenter-info .pi-name {
+    font-size: 32px; font-weight: 800; color: var(--gray-900);
+    letter-spacing: -0.5px; margin-bottom: 6px;
+  }
+  .presenter-info .pi-group {
+    font-size: 16px; font-weight: 600; color: var(--blue);
+    margin-bottom: 16px;
+  }
+  .presenter-info .pi-tags { display: flex; gap: 8px; flex-wrap: wrap; }
+  .presenter-divider {
+    width: 1px; height: 100px; background: var(--gray-200); flex-shrink: 0;
+  }
+  .presenter-meta {
+    flex-shrink: 0; text-align: center;
+    display: flex; flex-direction: column; align-items: center; gap: 14px;
+  }
+  .presenter-meta .pm-icon {
+    width: 56px; height: 56px; border-radius: var(--radius-lg);
+    background: var(--blue-50); color: var(--blue);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 28px;
+  }
+  .presenter-meta .pm-text {
+    font-size: 13px; color: var(--gray-500); line-height: 1.6;
+  }
+
   /* ═══════════════ TYPOGRAPHY ═══════════════ */
   .page-title {
     font-size: 28px; font-weight: 800; color: var(--gray-900);
@@ -482,9 +535,10 @@
     智能经纪
   </div>
   <div class="topbar-meta">
-    <span>📅 2026年7月23日</span>
+    <span>📅 2026年7月25日</span>
     <span>📕 小红书平台专项培训</span>
     <span>🔒 内部资料</span>
+    <span>余诚</span>
   </div>
   <div class="topbar-page" id="pageIndicator">1 / 8</div>
 </header>
@@ -519,8 +573,34 @@
     </div>
   </section>
 
-  <!-- ──────── PAGE 2 · SUMMARY ──────── -->
-  <section class="slide" data-page="2">
+  <!-- ──────── PAGE 2 · PRESENTER ──────── -->
+  <section class="slide presenter-page" data-page="2">
+    <div class="presenter-card">
+      <!-- 头像 -->
+      <div class="presenter-avatar">余</div>
+      <!-- 信息 -->
+      <div class="presenter-info">
+        <div class="pi-label">主讲人</div>
+        <div class="pi-name">余诚</div>
+        <div class="pi-group">徐汇滨江 D 组</div>
+        <div class="pi-tags">
+          <span class="tag tag-blue">小红书运营</span>
+          <span class="tag tag-green">房产自媒体实战</span>
+          <span class="tag tag-amber">内部培训讲师</span>
+        </div>
+      </div>
+      <!-- 分隔线 -->
+      <div class="presenter-divider"></div>
+      <!-- 右侧 meta -->
+      <div class="presenter-meta">
+        <div class="pm-icon">📕</div>
+        <div class="pm-text">小红书平台<br>专项培训</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ──────── PAGE 3 · SUMMARY ──────── -->
+  <section class="slide" data-page="3">
     <div class="page-title">
       <span class="title-icon">📋</span>
       开篇总结
@@ -547,8 +627,8 @@
     </div>
   </section>
 
-  <!-- ──────── PAGE 3 · STANDARDS ──────── -->
-  <section class="slide" data-page="3">
+  <!-- ──────── PAGE 4 · STANDARDS ──────── -->
+  <section class="slide" data-page="4">
     <div class="page-title">
       <span class="title-icon">📊</span>
       一、自媒体运营硬性要求 & 执行标准
@@ -590,8 +670,8 @@
     </div>
   </section>
 
-  <!-- ──────── PAGE 4 · DATA ──────── -->
-  <section class="slide" data-page="4">
+  <!-- ──────── PAGE 5 · DATA ──────── -->
+  <section class="slide" data-page="5">
     <div class="page-title">
       <span class="title-icon">📈</span>
       二、自媒体获客价值与流量佐证
@@ -688,8 +768,8 @@
     </div>
   </section>
 
-  <!-- ──────── PAGE 5 · RED RULES ──────── -->
-  <section class="slide" data-page="5">
+  <!-- ──────── PAGE 6 · RED RULES ──────── -->
+  <section class="slide" data-page="6">
     <div class="page-title">
       <span class="title-icon">🔴</span>
       三、小红书平台核心运营规则
@@ -789,8 +869,8 @@
     </div>
   </section>
 
-  <!-- ──────── PAGE 6 · ORIGINALITY ──────── -->
-  <section class="slide" data-page="6">
+  <!-- ──────── PAGE 7 · ORIGINALITY ──────── -->
+  <section class="slide" data-page="7">
     <div class="page-title">
       <span class="title-icon">✏️</span>
       四、内容同质化 & 原创判定规则
@@ -841,8 +921,8 @@
     </div>
   </section>
 
-  <!-- ──────── PAGE 7 · COMPLIANCE ──────── -->
-  <section class="slide" data-page="7">
+  <!-- ──────── PAGE 8 · COMPLIANCE ──────── -->
+  <section class="slide" data-page="8">
     <div class="page-title">
       <span class="title-icon">🛡️</span>
       五、平台违禁内容禁令 + 公司内部合规
@@ -917,8 +997,8 @@
     </div>
   </section>
 
-  <!-- ──────── PAGE 8 · ACTION ITEMS ──────── -->
-  <section class="slide" data-page="8">
+  <!-- ──────── PAGE 9 · ACTION ITEMS ──────── -->
+  <section class="slide" data-page="9">
     <div class="page-title">
       <span class="title-icon">✅</span>
       六、后续工作安排 & 待办事项
