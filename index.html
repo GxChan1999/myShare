@@ -102,58 +102,94 @@
   .slide-cover {
     display: flex; flex-direction: column; justify-content: center; align-items: center;
     text-align: center; padding: 80px;
-    background: linear-gradient(145deg, #C0183E 0%, #FE2C55 40%, #FF4D6E 70%, #D91A42 100%);
+    background: #F8F9FB;
     position: relative; overflow: hidden;
   }
+  /* ── 顶部红色装饰条 ── */
   .slide-cover::before {
-    content: ''; position: absolute; inset: 0;
-    background:
-      radial-gradient(ellipse 80% 60% at 20% 80%, rgba(255,255,255,0.06) 0%, transparent 60%),
-      radial-gradient(ellipse 60% 70% at 85% 15%, rgba(255,255,255,0.05) 0%, transparent 55%);
-    pointer-events: none;
+    content: ''; position: absolute; top: 0; left: 0; right: 0;
+    height: 6px;
+    background: linear-gradient(90deg, #FE2C55 0%, #FF6B85 50%, #FE2C55 100%);
+    z-index: 2;
   }
+  /* ── 右下角大圆装饰 ── */
   .slide-cover::after {
     content: ''; position: absolute;
-    top: -120px; right: -120px;
-    width: 400px; height: 400px;
+    bottom: -200px; right: -120px;
+    width: 600px; height: 600px;
     border-radius: 50%;
-    border: 1px solid rgba(255,255,255,0.08);
+    background: radial-gradient(circle, rgba(254,44,85,0.04) 0%, transparent 70%);
     pointer-events: none;
+    z-index: 0;
   }
   .slide-cover > * { position: relative; z-index: 1; }
 
+  /* ── 顶部品牌标签 ── */
   .cover-eyebrow {
-    display: inline-flex; align-items: center; gap: 8px;
-    padding: 6px 20px; border-radius: 20px;
-    background: rgba(255,255,255,0.15);
-    color: rgba(255,255,255,0.9); font-size: 13px; font-weight: 500;
-    letter-spacing: 2px; margin-bottom: 36px;
-    border: 1px solid rgba(255,255,255,0.12);
+    display: inline-flex; align-items: center; gap: 10px;
+    margin-bottom: 40px;
   }
-  .cover-eyebrow::before {
-    content: ''; width: 6px; height: 6px; border-radius: 50%;
-    background: #FF6B6B; box-shadow: 0 0 8px rgba(255,107,107,0.6);
+  .cover-eyebrow .ce-tag {
+    padding: 5px 16px; border-radius: 4px;
+    font-size: 12px; font-weight: 600; letter-spacing: 1.5px;
+  }
+  .cover-eyebrow .ce-tag-red {
+    background: #FE2C55; color: #fff;
+  }
+  .cover-eyebrow .ce-tag-outline {
+    background: transparent; color: var(--gray-500);
+    border: 1px solid var(--gray-200);
   }
 
+  /* ── 主标题 ── */
   .slide-cover h1 {
-    font-size: 52px; font-weight: 800; color: #fff; line-height: 1.25;
-    letter-spacing: -0.5px; margin-bottom: 20px;
-    text-shadow: 0 2px 20px rgba(0,0,0,0.15);
+    font-size: 48px; font-weight: 800; color: var(--gray-900);
+    line-height: 1.3; letter-spacing: -0.5px; margin-bottom: 16px;
   }
+  .slide-cover h1 .hl-red {
+    color: #FE2C55;
+  }
+
+  /* ── 副标题 ── */
   .slide-cover .cover-sub {
-    font-size: 17px; color: rgba(255,255,255,0.8); margin-bottom: 64px;
+    font-size: 16px; color: var(--gray-500); margin-bottom: 48px;
     display: flex; align-items: center; gap: 12px;
   }
   .slide-cover .cover-sub .dot-divider {
-    width: 4px; height: 4px; border-radius: 50%; background: rgba(255,255,255,0.4);
+    width: 4px; height: 4px; border-radius: 50%; background: var(--gray-300);
   }
-  .slide-cover .cover-foot {
-    font-size: 14px; color: rgba(255,255,255,0.45);
-    display: flex; align-items: center; gap: 8px;
+  .slide-cover .cover-sub strong {
+    color: #FE2C55; font-weight: 700;
   }
-  .slide-cover .cover-foot::before,
-  .slide-cover .cover-foot::after {
-    content: ''; width: 24px; height: 1px; background: rgba(255,255,255,0.2);
+
+  /* ── 底部信息栏 ── */
+  .cover-foot-bar {
+    display: flex; align-items: center; gap: 16px;
+    padding: 14px 28px; border-radius: 12px;
+    background: var(--white); border: 1px solid var(--gray-200);
+    box-shadow: var(--shadow-sm);
+  }
+  .cover-foot-bar span {
+    font-size: 13px; color: var(--gray-500); font-weight: 500;
+  }
+  .cover-foot-bar .cf-divider {
+    width: 1px; height: 14px; background: var(--gray-200);
+  }
+  .cover-foot-bar .cf-icon { color: #FE2C55; }
+
+  /* ── 键盘提示 ── */
+  .kbd-hint {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 8px 16px; border-radius: 8px;
+    background: var(--white); border: 1px solid var(--gray-200);
+    color: var(--gray-400); font-size: 12px; margin-top: 28px;
+  }
+  .kbd {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-width: 22px; height: 20px; padding: 0 5px;
+    border-radius: 4px; background: var(--gray-100);
+    font-size: 11px; font-weight: 600; color: var(--gray-500);
+    font-family: inherit;
   }
 
   /* ═══════════════ PRESENTER PAGE ═══════════════ */
@@ -609,16 +645,26 @@
 
   <!-- ──────── PAGE 1 · COVER ──────── -->
   <section class="slide slide-cover" data-page="1">
-    <div class="cover-eyebrow">内部培训 · 机密</div>
-    <h1>智能经纪<br>房产自媒体运营规则宣讲</h1>
+    <div class="cover-eyebrow">
+      <span class="ce-tag ce-tag-red">内部培训</span>
+      <span class="ce-tag ce-tag-outline">机密资料</span>
+    </div>
+    <h1>智能经纪<br><span class="hl-red">房产自媒体</span>运营规则宣讲</h1>
     <div class="cover-sub">
       <span>2026年7月25日</span>
       <span class="dot-divider"></span>
-      <span>小红书平台专项培训</span>
+      <span><strong>小红书</strong> 平台专项培训</span>
     </div>
-    <div class="cover-foot">全员经纪人内部培训资料</div>
+    <div class="cover-foot-bar">
+      <span>📅 2026.07.25</span>
+      <span class="cf-divider"></span>
+      <span class="cf-icon">📕</span>
+      <span>小红书平台专项培训</span>
+      <span class="cf-divider"></span>
+      <span>全员经纪人内部培训资料</span>
+    </div>
     <div class="kbd-hint">
-      按 <span class="kbd">←</span> <span class="kbd">→</span> 方向键 &nbsp;·&nbsp; 点击两侧箭头 &nbsp;·&nbsp; 鼠标拖拽翻页
+      按 <span class="kbd">←</span> <span class="kbd">→</span> 翻页 &nbsp;·&nbsp; 点击两侧箭头 &nbsp;·&nbsp; 鼠标拖拽
     </div>
   </section>
 
